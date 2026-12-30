@@ -1,0 +1,59 @@
+site_name: eym-index-solver
+site_description: Static, spherically symmetric Einstein Yang-Mills solutions of any model, with their exact Morse index
+site_url: !ENV [SITE_URL, ""]
+repo_url: !ENV [REPO_URL, ""]
+theme:
+  name: material
+  features: [navigation.sections, navigation.top, content.code.copy]
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      toggle: {icon: material/weather-night, name: Dark mode}
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      toggle: {icon: material/weather-sunny, name: Light mode}
+validation:
+  anchors: warn
+hooks:
+  - docs_api.py                      # writes docs/api/ from the docstrings before every build
+markdown_extensions:
+  - admonition
+  - tables
+  - toc: {permalink: true, toc_depth: 3}
+  - pymdownx.highlight
+  - pymdownx.superfences
+  - pymdownx.snippets: {base_path: [., examples/output], check_paths: true}
+  - pymdownx.arithmatex: {generic: true}
+extra_css:
+  - stylesheets/extra.css
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
+nav:
+  - Home: index.md
+  - Getting started: getting-started.md
+  - Concepts: concepts.md
+  - Examples: examples.md
+  - API:
+      - Overview: api/index.md
+      - system: api/system.md
+      - model: api/model.md
+      - gauge_models: api/gauge_models.md
+      - lie: api/lie.md
+      - charts: api/charts.md
+      - mesh: api/mesh.md
+      - observables: api/observables.md
+      - continuation: api/continuation.md
+      - search: api/search.md
+      - halfwaves: api/halfwaves.md
+      - landscape: api/landscape.md
+      - spectra: api/spectra.md
+      - bordered: api/bordered.md
+      - catalogue: api/catalogue.md
+      - plotting: api/plotting.md
+      - pin: api/pin.md
+      - inertia: api/inertia.md
+  - Accuracy and limits: accuracy.md
+  - Citing: citing.md

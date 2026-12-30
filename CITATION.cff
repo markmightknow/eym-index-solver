@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it, and the article that describes the method."
+type: software
+title: "eym-index-solver: static, spherically symmetric Einstein Yang-Mills solutions with their Morse index"
+version: 1.0.0rc1
+doi: 10.5281/zenodo.25778037
+authors:
+  - family-names: Fisher
+    given-names: Mark
+license: MIT
+repository-code: "https://github.com/markmightknow/eym-index-solver"
+keywords:
+  - Einstein Yang-Mills equations
+  - Morse index
+  - spectral elements
+  - solitons
+references:
+  - type: article
+    authors:
+      - family-names: Fisher
+        given-names: Mark
+    title: "Computing particle-like solutions of the Einstein Yang-Mills equations with prescribed Morse index"
+    year: 2026
+    status: preprint
+    doi: 10.5281/zenodo.25778039

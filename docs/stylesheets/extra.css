@@ -1,0 +1,3 @@
+/* The docstrings hold formulas and tables of up to 120 characters: a wider page and a smaller type for them. */
+.md-grid { max-width: 76rem; }
+.md-typeset .language-text code { font-size: 0.62rem; }

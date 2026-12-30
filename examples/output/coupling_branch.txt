@@ -1,0 +1,3 @@
+s and index along u1 = u2: 0.000: 2, 0.040: 2, 0.096: 1, 0.156: 1, 0.200: 1
+the index changes at s = 0.062973
+at s = 1: M = 0.847688, index 2, largest |u1 - u2| = 0.827

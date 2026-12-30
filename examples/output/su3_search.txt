@@ -1,0 +1,9 @@
+ nodes   index   M (literature units)   by collocation   difference
+(1, 0)     1      1.30778142            1.30778142      8e-12
+(1, 1)     1      1.65729396            1.65729396      5e-12
+(1, 1)     2      1.69537617            1.69537617      7e-12
+(2, 1)     3      1.87547461            1.87547461      8e-12
+
+class (1, 0): signed count -1, expected -1
+class (1, 1): signed count +1, expected +1
+class (2, 1): signed count -1, expected -1

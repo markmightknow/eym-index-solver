@@ -1,0 +1,4 @@
+SU(4) [2,2] with 4 fields and 2 symmetry generators
+largest error in check_model: 4e-11
+mass 0.828646982, index 4, residual below 1e-9: True
+lowest eigenvalues, symmetry directions removed: [-1.0566 -0.9557 -0.0969 -0.0969  0.4372  0.5532]

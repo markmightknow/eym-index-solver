@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "eym-index-solver"
+version = "1.0.0rc1"
+description = "Static, spherically symmetric Einstein Yang-Mills solutions of any model, with their exact Morse index"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Mark Fisher" }]
+keywords = ["Einstein Yang-Mills", "Morse index", "spectral elements", "general relativity", "solitons"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+dependencies = ["numpy>=2.0", "scipy>=1.11"]
+
+[project.optional-dependencies]
+figures = ["matplotlib>=3.8"]
+test = ["pytest>=8", "matplotlib>=3.8"]
+docs = ["mkdocs>=1.6,<2", "mkdocs-material>=9.5,<10"]
+
+[project.urls]
+Documentation = "https://markmightknow.github.io/eym-index-solver/"
+Source = "https://github.com/markmightknow/eym-index-solver"
+
+[tool.setuptools]
+packages = ["eym_index_solver"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = ["slow: end-to-end tests and the example scripts, a few minutes; run with -m slow"]
+addopts = "-m 'not slow'"
