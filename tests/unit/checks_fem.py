@@ -160,10 +160,14 @@ check("11 SU(3) embedded BM n = 1, curved chart: index 1 in both, and lambda_1",
       abs(sy3.index(st3) - 1) + abs(sy3_pb.index(st3_pb) - 1) + abs(lam3_pb[0] - lam3[0]), 1e-8)
 
 # 12: the residual floor of a mesh
-for x0 in (-12.0, -24.0):
-    fl = System(su2_model(), uniform_mesh(x0, 30.0, 0.5, 8)).residual_floor()
+# Its size is rounding error and depends on the processor and the NumPy build (factors up to 2.7 seen),
+# so only the order of magnitude is checked.  Its growth with the depth of the mesh does not depend on them.
+floors = {x0: System(su2_model(), uniform_mesh(x0, 30.0, 0.5, 8)).residual_floor() for x0 in (-12.0, -24.0)}
+for x0, fl in floors.items():
     check(f"12a SU(2) residual floor on [{x0:.0f}, 30]: |log10(floor / (3.2e-14 exp(-x0/2)))|",
-          abs(np.log10(fl / (3.2e-14 * np.exp(-x0 / 2)))), 0.3)
+          abs(np.log10(fl / (3.2e-14 * np.exp(-x0 / 2)))), 1.0)
+check("12b SU(2) residual floor: growth from [-12, 30] to [-24, 30], relative to exp(6)",
+      abs(floors[-24.0] / floors[-12.0] / np.exp(6.0) - 1.0), 0.1)
 # 12c can fail only if the start state's w at node 0 (where the pin is set) is not the vacuum's: here the kink's w_1
 # there is about 0.99972, 2.8e-4 from the vacuum.  Keep it so if edited.
 sy12 = System(o2_model(), uniform_mesh(-8.0, 10.0, 1.0, 5))

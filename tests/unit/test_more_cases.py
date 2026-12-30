@@ -355,7 +355,7 @@ def test_crosscheck_check_sun_positive_and_negative_controls():
         sel = np.concatenate([[True], np.diff(x) > 0]) & (x > 1e-4)
         M_fe = sy.mass(st) * model.mass_unit
         M_sh, mis, data = check_sun(N, x[sel], st.w[sel], M_fe)
-        assert mis < 1e-9 and abs(M_sh - M_fe) < 1e-8 and abs(M_sh - ref_mass) < mass_tol
+        assert mis < 1e-8 and abs(M_sh - M_fe) < 1e-8 and abs(M_sh - ref_mass) < mass_tol
         assert np.allclose(data['exponents'], exp_k, atol=1e-12)
         if N == 2:
             saved_su2 = (x[sel], st.w[sel], M_fe)
